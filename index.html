@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة بوت تويتش</title>
+<style>
+:root{--bg:#0e0e10;--card:#18181b;--line:#2f2f35;--txt:#efeff1;--mut:#adadb8;--pr:#9147ff;--ok:#00c27a;--bad:#ff5c5c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:2.6rem;margin:12vh 0 8px;text-align:center}
+.sub{text-align:center;color:var(--mut);margin:0 0 28px}
+h2{font-size:1.15rem;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 16px;background:var(--pr);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+button.bad{background:transparent;color:var(--bad);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #bf94ff;outline-offset:2px}
+.center{text-align:center}
+input{font:inherit;width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.row div{min-width:0;overflow-wrap:anywhere}.row small{color:var(--mut);display:block}
+.acts{display:flex;gap:6px;flex-shrink:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.top img{width:44px;height:44px;border-radius:50%}.top b{flex:1}
+.state{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mut);margin-inline-end:8px}
+.on .dot{background:var(--ok)}
+.empty{color:var(--mut);margin:8px 0 0}
+.hint{color:var(--mut);font-size:.9rem;margin:0 0 10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <section id="welcome" hidden>
+    <h1>مرحبًا بك</h1>
+    <p class="sub">حوّل حسابك في تويتش إلى بوت يرد على شاتك</p>
+    <p class="center"><a class="btn" href="/auth/login">تسجيل الدخول عبر تويتش</a></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="top"><img id="avatar" alt=""><b id="name"></b><button class="ghost" id="logout">خروج</button></div>
+
+    <div class="card state" id="botCard">
+      <div><span class="dot"></span><span id="botState"></span></div>
+      <button id="botBtn"></button>
+    </div>
+
+    <div class="card">
+      <h2>الأوامر</h2>
+      <p class="hint">اكتب الكلمة بدون علامات. البوت يرد إذا كانت الكلمة في بداية الرسالة فقط.</p>
+      <input id="cTrigger" placeholder="الكلمة (مثال: سلام)" maxlength="50">
+      <input id="cReply" placeholder="الرد" maxlength="450">
+      <button id="cAdd">إضافة أمر</button>
+      <div id="cList"></div>
+    </div>
+
+    <div class="card">
+      <h2>الأوامر المؤقتة</h2>
+      <p class="hint">رسالة تُرسل تلقائيًا كل مدة تحددها.</p>
+      <input id="tMsg" placeholder="الرسالة" maxlength="450">
+      <input id="tMin" type="number" min="1" max="1440" placeholder="كل كم دقيقة؟ (مثال: 10)">
+      <button id="tAdd">إضافة أمر مؤقت</button>
+      <div id="tList"></div>
+    </div>
+
+    <p class="center"><button class="bad" id="del">حذف حسابي وبياناتي</button></p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
